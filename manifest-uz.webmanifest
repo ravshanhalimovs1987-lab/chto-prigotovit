@@ -1,0 +1,32 @@
+{
+  "name": "Nima pishiramiz? — Что приготовить?",
+  "short_name": "Nima pishiramiz?",
+  "description": "Muzlatkichda nima borligini ayting — ilova nonushta, tushlik va kechki ovqat taklif qiladi.",
+  "lang": "uz",
+  "start_url": "./?lang=uz",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff6f1",
+  "theme_color": "#b8532a",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

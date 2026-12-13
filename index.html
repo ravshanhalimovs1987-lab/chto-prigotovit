@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uz">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Что приготовить?</title>
-<link rel="manifest" href="manifest.webmanifest">
+<title>Nima pishiramiz?</title>
+<link rel="manifest" id="manLink" href="manifest-uz.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="theme-color" content="#d23f26">
+<meta name="theme-color" content="#b8532a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Что приготовить?">
+<meta name="apple-mobile-web-app-title" id="appTitle" content="Nima pishiramiz?">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbf6ee,#17120f);--ink:light-dark(#22180f,#f3e9dc);--mut:light-dark(#6f6257,#b3a597);--card:light-dark(#ffffff,#231c17);--line:light-dark(#eadfce,#3a2f27);--red:light-dark(#d23f26,#ff6a4d);--sun:light-dark(#f2b134,#f2b134);--ok:light-dark(#2f7d4f,#6fcf97)}
+:root{color-scheme:light dark;--bg:light-dark(#fff6f1,#17120f);--ink:light-dark(#22180f,#f3e9dc);--mut:light-dark(#6f6257,#b3a597);--card:light-dark(#ffffff,#231c17);--line:light-dark(#f0dcd2,#3a2f27);--red:light-dark(#b8532a,#f08a5d);--sun:light-dark(#f4c3cf,#f4c3cf);--ok:light-dark(#2f7d4f,#6fcf97)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
@@ -23,7 +23,7 @@ h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 [hidden]{display:none!important}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -50,7 +50,7 @@ button{cursor:pointer}
 .warn{font-size:14px;color:var(--red);margin:8px 0 0}
 .mags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .mag{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 8px 6px 14px;border-radius:12px;background:var(--sun);color:#22180f;font-weight:500;box-shadow:0 2px 0 rgba(0,0,0,.15);border:0}
-.mag:nth-child(3n+2){background:#f6d6c7}.mag:nth-child(3n){background:#d9ead2}
+.mag:nth-child(3n+2){background:#fbe0d0}.mag:nth-child(3n){background:#e7ead9}
 .mag i{font-style:normal;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:rgba(0,0,0,.08)}
 .empty{color:var(--mut);font-size:14px}
 .quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -641,7 +641,9 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=(k,d)=>{try{const v=localStorage.getItem('chp_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem('chp_'+k,JSON.stringify(v))}catch(e){}};
-const defLang=(navigator.language||'').toLowerCase().startsWith('uz')?'uz':'ru';
+const defLang='uz'; // основная аудитория — узбекская; русский включается переключателем
+const urlLang=(()=>{try{const v=new URLSearchParams(location.search).get('lang');return v==='uz'||v==='ru'?v:null}catch(e){return null}})();
+if(urlLang)save('lang',urlLang);
 
 let st={fridge:load('fridge',[]),shop:load('shop',[]),mode:load('mode','local'),srv:load('srv',''),fast:load('fast',false),near:load('near',true),staples:load('staples',true),fav:load('fav',[]),hist:load('hist',[]),name:load('name',''),lang:load('lang',defLang)};
 const TG='https://t.me/dr_Halimov_R';
@@ -831,6 +833,8 @@ function weekText(){
 
 function applyStatic(){
   document.documentElement.lang=st.lang;document.title=t('title');
+  const ml=document.getElementById('manLink');if(ml)ml.href=st.lang==='uz'?'manifest-uz.webmanifest':'manifest.webmanifest';
+  const at=document.getElementById('appTitle');if(at)at.content=t('title');
   for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t);
   for(const el of document.querySelectorAll('[data-tp]'))el.placeholder=t(el.dataset.tp);
   for(const el of document.querySelectorAll('[data-ta]'))el.setAttribute('aria-label',t(el.dataset.ta));
