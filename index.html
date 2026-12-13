@@ -142,6 +142,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   </div>
   <p class="hint" id="micHint" data-t="mic_hint"></p>
   <p class="warn" id="unknown" hidden></p>
+  <button class="btn ghost sm" id="unkSend" type="button" hidden style="margin-top:8px" data-t="unk_btn"></button>
   <h2 style="font-size:18px;margin-top:16px" data-t="fridge_h"></h2>
   <div class="mags" id="fridge"></div>
   <details class="more"><summary data-t="quick"></summary><div class="quick" id="quick"></div></details>
@@ -599,13 +600,13 @@ srv_note:'Сервер пока недоступен, поэтому показ�
 shop_empty:'Список пуст. Нажмите «Добавить в покупки» в рецепте.',buy_title:'Купить:',all_h:'Все блюда',all_ph:'Найти блюдо по названию',all_any:'Все',all_none:'Ничего не найдено.',
 diary_h:'Мой дневник',dstat:n=>`За 7 дней «Готовлю это» нажато ${n} ${ruPl(n,'раз','раза','раз')}.`,diary_empty:'Пока пусто. Нажмите «🍳 Готовлю это» в любом рецепте.',
 dadd_sum:'Добавить, что готовили (если забыли нажать)',dname_ph:'Название блюда',dadd:'Добавить в дневник',dadded:'Добавлено ✓',liked:'Понравилось',disliked:'Не понравилось',del:'Удалить запись',
-send_week:'Отправить итог недели Равшану',tip_first:'Когда начинаете готовить, нажмите <b>«🍳 Готовлю это»</b> в рецепте — приложение запомнит и будет советовать без повторов.',
+send_week:'Отправить итог недели разработчикам',unk_btn:'Сообщить разработчикам для дополнения',unk_msg:l=>'Прошу добавить в список продуктов: '+l,tip_first:'Когда начинаете готовить, нажмите <b>«🍳 Готовлю это»</b> в рецепте — приложение запомнит и будет советовать без повторов.',
 idle:n=>`Вы ${n} дн. ничего не отмечали. Что вы готовили? Добавьте в «Мой дневник» ниже — так советы будут точнее.`,yest:'Вчера: ',week_were:'На этой неделе были: ',tip_tail:'В меню ниже — то, что вы давно не готовили.',
 settings_h:'Настройки',m1b:'1. Своя база рецептов',m1s:'Работает без интернета и бесплатно. Сейчас этап для семьи.',m2b:'2. Смешанный',m2s:'Сначала база, а если вариантов мало, спрашиваем ИИ на сервере.',
 m3b:'3. ИИ через сервер',m3s:'Все идеи придумывает ИИ. Для платной подписки.',srv_label:'Адрес сервера для режимов 2 и 3',srv_hint:'Режимы 2 и 3 заработают, когда у приложения будет свой сервер. Пока сервера нет, приложение само переключится на базу рецептов.',
 staples:'Соль, масло, сахар и специи всегда есть',foot:n=>`В базе ${n} рецептов, включая узбекскую домашнюю кухню. Этап 1 — тест для семьи и друзей. Нашли ошибку или есть идея — кнопка «Сообщить о проблеме» внизу справа.`,
 fb_btn:'💬 Сообщить о проблеме',fb_title:'Проблема, совет или идея',fb_week_title:'Отправить итог недели',fb_name:'Ваше имя',fb_name_ph:'Например: Сабина',
-fb_text:'Что не так, что непонятно, что добавить? Можно и просто совет.',fb_hint:'Сообщение уйдёт Равшану в Telegram. Если Telegram не откроется, нажмите «Скопировать» и отправьте вручную.',
+fb_text:'Что не так, что непонятно, что добавить? Можно и просто совет.',fb_hint:'Сообщение уйдёт разработчикам в Telegram. Если Telegram не откроется, нажмите «Скопировать» и отправьте вручную.',
 fb_sent:'Если Telegram открылся, нажмите там «Отправить». Спасибо!',fb_send:'Отправить в Telegram',fb_copy:'Скопировать',fb_close:'Закрыть',noname:'Без имени',infridge:'В холодильнике: ',
 week:(c,names,lk,dl)=>`Итог недели: «Готовлю это» — ${c} раз за 7 дней.\nБлюда: ${names||'нет'}.\nПонравилось: ${lk||'—'}.\nНе понравилось: ${dl||'—'}.\nМоё мнение: `,speech:'ru-RU'},
 uz:{title:'Nima pishiramiz?',lead:'Muzlatkichda nima borligini ayting yoki yozing — men nonushta, tushlik va kechki ovqat taklif qilaman.',
@@ -624,13 +625,13 @@ srv_note:'Server hozircha ishlamayapti, shuning uchun o\'z bazamizdagi retseptla
 shop_empty:'Ro\'yxat bo\'sh. Retseptda «Xaridga qo\'shish»ni bosing.',buy_title:'Sotib olish:',all_h:'Barcha taomlar',all_ph:'Taomni nomi bo\'yicha qidirish',all_any:'Hammasi',all_none:'Hech narsa topilmadi.',
 diary_h:'Mening kundaligim',dstat:n=>`7 kunda «Shuni pishiraman» ${n} marta bosildi.`,diary_empty:'Hozircha bo\'sh. Istalgan retseptda «🍳 Shuni pishiraman»ni bosing.',
 dadd_sum:'Nima pishirganingizni qo\'shish (bosishni unutgan bo\'lsangiz)',dname_ph:'Taom nomi',dadd:'Kundalikka qo\'shish',dadded:'Qo\'shildi ✓',liked:'Yoqdi',disliked:'Yoqmadi',del:'Yozuvni o\'chirish',
-send_week:'Hafta yakunini Ravshanga yuborish',tip_first:'Pishirishni boshlaganingizda retseptdagi <b>«🍳 Shuni pishiraman»</b>ni bosing — ilova eslab qoladi va takrorlamasdan maslahat beradi.',
+send_week:'Hafta yakunini dasturchilarga yuborish',unk_btn:'Qo\'shish uchun dasturchilarga xabar berish',unk_msg:l=>'Mahsulotlar ro\'yxatiga qo\'shishni so\'rayman: '+l,tip_first:'Pishirishni boshlaganingizda retseptdagi <b>«🍳 Shuni pishiraman»</b>ni bosing — ilova eslab qoladi va takrorlamasdan maslahat beradi.',
 idle:n=>`${n} kundan beri hech narsa belgilamadingiz. Nima pishirdingiz? Pastdagi «Mening kundaligim»ga qo\'shing — maslahatlar aniqroq bo\'ladi.`,yest:'Kecha: ',week_were:'Shu hafta: ',tip_tail:'Pastdagi menyuda — ancha vaqt pishirmagan taomlaringiz.',
 settings_h:'Sozlamalar',m1b:'1. O\'z retseptlar bazasi',m1s:'Internetsiz va bepul ishlaydi. Hozir oila uchun sinov bosqichi.',m2b:'2. Aralash',m2s:'Avval baza, variantlar kam bo\'lsa — serverdagi SI.',
 m3b:'3. Server orqali SI',m3s:'Barcha g\'oyalarni SI taklif qiladi. Pullik obuna uchun.',srv_label:'2 va 3-rejimlar uchun server manzili',srv_hint:'2 va 3-rejimlar ilovaning o\'z serveri bo\'lganda ishlaydi. Hozircha ilova o\'zi retseptlar bazasiga o\'tadi.',
 staples:'Tuz, yog\', shakar va ziravorlar doim bor',foot:n=>`Bazada ${n} ta retsept, jumladan o\'zbek uy taomlari. Retseptlar tarjimasi tekshirilmoqda. 1-bosqich — oila va do\'stlar uchun sinov. Xato yoki g\'oya bo\'lsa — o\'ng pastdagi tugmani bosing.`,
 fb_btn:'💬 Muammo yoki taklif',fb_title:'Muammo, maslahat yoki g\'oya',fb_week_title:'Hafta yakunini yuborish',fb_name:'Ismingiz',fb_name_ph:'Masalan: Sabina',
-fb_text:'Nima noto\'g\'ri, nima tushunarsiz, nima qo\'shish kerak? Oddiy maslahat ham yozishingiz mumkin.',fb_hint:'Xabar Ravshanga Telegramda boradi. Telegram ochilmasa, «Nusxalash»ni bosing va o\'zingiz yuboring.',
+fb_text:'Nima noto\'g\'ri, nima tushunarsiz, nima qo\'shish kerak? Oddiy maslahat ham yozishingiz mumkin.',fb_hint:'Xabar dasturchilarga Telegramda boradi. Telegram ochilmasa, «Nusxalash»ni bosing va o\'zingiz yuboring.',
 fb_sent:'Telegram ochilgan bo\'lsa, u yerda «Yuborish»ni bosing. Rahmat!',fb_send:'Telegramga yuborish',fb_copy:'Nusxalash',fb_close:'Yopish',noname:'Ismsiz',infridge:'Muzlatkichda: ',
 week:(c,names,lk,dl)=>`Hafta yakuni: «Shuni pishiraman» — 7 kunda ${c} marta.\nTaomlar: ${names||'yo\'q'}.\nYoqdi: ${lk||'—'}.\nYoqmadi: ${dl||'—'}.\nMening fikrim: `,speech:'uz-UZ'}
 };
@@ -856,7 +857,7 @@ function addText(){
   for(const n of found)if(!st.fridge.includes(n))st.fridge.push(n);
   pick={з:0,о:0,у:0};
   const u=$('unknown');
-  if(unknown.length){u.hidden=false;u.textContent=t('unknown',unknown.join(', '))}else u.hidden=true;
+  if(unknown.length){u.hidden=false;u.textContent=t('unknown',unknown.join(', '));$('unkSend').hidden=false;$('unkSend').dataset.words=unknown.join(', ')}else{u.hidden=true;$('unkSend').hidden=true}
   if(found.length)$('inp').value='';
   refresh();
 }
@@ -866,7 +867,7 @@ $('inp').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preve
 $('clear').onclick=()=>{st.fridge=[];open.clear();pick={з:0,о:0,у:0};refresh()};
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.lang){st.lang=b.dataset.lang;save('lang',st.lang);$('unknown').hidden=true;refresh()}
+  if(b.dataset.lang){st.lang=b.dataset.lang;save('lang',st.lang);$('unknown').hidden=true;$('unkSend').hidden=true;refresh()}
   else if(b.dataset.del){st.fridge=st.fridge.filter(n=>n!==b.dataset.del);refresh()}
   else if(b.dataset.q){st.fridge.push(b.dataset.q);refresh()}
   else if(b.dataset.open){const id=b.dataset.open;open.has(id)?open.delete(id):open.add(id);const body=b.nextElementSibling;b.setAttribute('aria-expanded',open.has(id));if(body)body.hidden=!open.has(id)}
@@ -894,6 +895,7 @@ $('modes').addEventListener('change',e=>{st.mode=e.target.value;save('mode',st.m
 $('srv').addEventListener('change',e=>{st.srv=e.target.value.trim();save('srv',st.srv);refresh()});
 $('staples').addEventListener('change',e=>{st.staples=e.target.checked;save('staples',st.staples)});
 $('fbOpen').onclick=()=>fbShow(t('fb_title'),'');
+$('unkSend').addEventListener('click',()=>fbShow(t('fb_title'),t('unk_msg',$('unkSend').dataset.words||'')));
 $('sendWeek').onclick=()=>fbShow(t('fb_week_title'),weekText());
 $('fbName').addEventListener('input',e=>{st.name=e.target.value.trim();save('name',st.name);fbLink()});
 $('fbText').addEventListener('input',fbLink);
